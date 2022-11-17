@@ -782,11 +782,6 @@ public class Stepdefs {
         aclv2.GetSupply().execute();
     }
 
-    @When("I get the suggested params")
-    public void suggestedParams() throws Exception {
-        paramsFee = BigInteger.valueOf(aclv2.TransactionParams().execute().body().fee);
-    }
-
     @When("I create a bid")
     public void createBid() throws NoSuchAlgorithmException {
         account = new Account();
@@ -902,11 +897,6 @@ public class Stepdefs {
     @Then("it should still be the same amount of microalgos {long}")
     public void checkMicro(long ma) {
         assertThat(microalgos).isEqualTo(BigInteger.valueOf(ma));
-    }
-
-    @Then("I get account information")
-    public void accInfo() throws Exception {
-        aclv2.AccountInformation(new Address(addresses.get(0))).execute();
     }
 
     @Then("I can get account information")
